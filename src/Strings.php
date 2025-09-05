@@ -6,7 +6,7 @@ class Strings extends \Nette\Utils\Strings
 {
 	public static function fromCamelCaseToSnakeCase(string $string): string
 	{
-		preg_match_all('!([A-Z][A-Z0-9]*(?=$|[A-Z][a-z0-9])|[A-Za-z][a-z0-9]+)!', $string, $matches);
+		preg_match_all('!([A-Z][A-Z0-9]*(?=$|[A-Z][a-z0-9])|[A-Za-z][a-z0-9]*)!', $string, $matches);
 		$ret = $matches[0];
 		foreach ($ret as &$match) {
 			$match = $match == strtoupper($match) ? strtolower($match) : lcfirst($match);
@@ -175,5 +175,31 @@ class Strings extends \Nette\Utils\Strings
 			'ｍ'=>'m','ｎ'=>'n','ｏ'=>'o','ｐ'=>'p','ｑ'=>'q','ｒ'=>'r','ｓ'=>'s','ｔ'=>'t',
 			'ｕ'=>'u','ｖ'=>'v','ｗ'=>'w','ｘ'=>'x','ｙ'=>'y','ｚ'=>'z',];
 		return strtr($string, $trans);
+	}
+
+
+	/**
+	 * Vygeneruje OAuth PKCE
+	 * @return array s klíči 'challenge' a 'verifier'
+	 */
+	public static function generatePkce(): array
+	{
+		$characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';
+		$charactersLength = strlen($characters);
+		$randomLength = rand(43, 128);
+		$verifier = '';
+		for ($i = 0; $i < $randomLength; $i++) {
+			$verifier .= $characters[rand(0, $charactersLength - 1)];
+		}
+
+		$hash = hash("sha256", $verifier);
+		$challenge = base64_encode(pack("H*", $hash));
+		$challenge = strtr($challenge, "+/", "-_");
+		$challenge = rtrim($challenge, "=");
+
+		return [
+			'challenge' => $challenge,
+			'verifier' => $verifier,
+		];
 	}
 }

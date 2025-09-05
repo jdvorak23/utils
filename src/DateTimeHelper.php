@@ -29,10 +29,10 @@ class DateTimeHelper
 		$timezone = null
 	): ?DateTime
 	{
-		$stringDate = trim($stringDate);
 		if ( ! $stringDate) {
 			return null;
 		}
+		$stringDate = trim($stringDate);
 		$parts = explode($delimiter, $stringDate);
 		if (count($parts) > 2) {
 			return null;
