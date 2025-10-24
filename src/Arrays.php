@@ -45,4 +45,29 @@ class Arrays extends \Nette\Utils\Arrays
 
 		return $result;
 	}
+
+
+	/**
+	 * Otrimuje všechny řetězce v deep poli rekursivně
+	 * @param array $array
+	 * @param bool $trimKeys Otrimuje i string klíče
+	 * @return array
+	 */
+	public static function trimStrings(array $array, bool $trimKeys = false): array
+	{
+		$result = [];
+		foreach ($array as $key => $value) {
+			if ($trimKeys && is_string($key)) {
+				$key = trim($key);
+			}
+			if (is_array($value)) {
+				$result[$key] = static::trimStrings($value);
+			} elseif (is_string($value)) {
+				$result[$key] = trim($value);
+			} else {
+				$result[$key] = $value;
+			}
+		}
+		return $result;
+	}
 }

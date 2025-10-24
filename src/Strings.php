@@ -202,4 +202,10 @@ class Strings extends \Nette\Utils\Strings
 			'verifier' => $verifier,
 		];
 	}
+
+
+	public static function removeChars(string $fromString, string $regExp = '/\s+/')
+	{
+		return preg_replace($regExp, '', $fromString);
+	}
 }
