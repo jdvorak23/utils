@@ -204,8 +204,16 @@ class Strings extends \Nette\Utils\Strings
 	}
 
 
-	public static function removeChars(string $fromString, string $regExp = '/\s+/')
+	/**
+	 * @param string|null $fromString
+	 * @param string $regExp
+	 * @return string|null
+	 */
+	public static function removeChars(?string $fromString, string $regExp = '/\s+/'): ?string
 	{
+		if ($fromString === null) {
+			return null;
+		}
 		return preg_replace($regExp, '', $fromString);
 	}
 }
