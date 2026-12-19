@@ -5,7 +5,8 @@ namespace Cesys\Utils;
 class Arrays extends \Nette\Utils\Arrays
 {
 	private static int $generateCodeLevel = 0;
-
+	
+	
 	/**
 	 * V poli musí být jen skalární typy a pole, jinak InvalidArgumentException
 	 * Pokud je klíč číslo, ve výsledném poli klíč není (počítá automatikcy s tím, že indexy od 0)
@@ -13,7 +14,7 @@ class Arrays extends \Nette\Utils\Arrays
 	 * @param string $delimiter
 	 * @return string
 	 */
-	public static function generateCode(array $array, string $delimiter = "\t")
+	public static function generateCode(array $array, string $delimiter = "\t"): string
 	{
 		$result = '[';
 		self::$generateCodeLevel++;
@@ -32,7 +33,7 @@ class Arrays extends \Nette\Utils\Arrays
 			} else {
 				throw new \InvalidArgumentException("Array contains unsupported type '$type'");
 			}
-
+			
 			if (is_int($key)) {
 				$result .= "\n" . str_repeat($delimiter, self::$generateCodeLevel) . "$printValue";
 			} else {
@@ -42,11 +43,11 @@ class Arrays extends \Nette\Utils\Arrays
 		self::$generateCodeLevel--;
 		$result .= $array ? ("\n" . str_repeat($delimiter, self::$generateCodeLevel)) : '';
 		$result .= "]" . (self::$generateCodeLevel ? ',' : ';');
-
+		
 		return $result;
 	}
-
-
+	
+	
 	/**
 	 * Otrimuje všechny řetězce v deep poli rekursivně
 	 * @param array $array

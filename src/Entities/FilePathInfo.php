@@ -3,7 +3,6 @@
 namespace Cesys\Utils\Entities;
 
 use Cesys\Utils\Arrays;
-use Cesys\Utils\Strings;
 use Nette\Utils\FileSystem;
 
 
@@ -37,6 +36,10 @@ class FilePathInfo
 	 */
 	public static function createFromPath(string $path)
 	{
+		if ($path === '') {
+			throw new \InvalidArgumentException('Path must not be empty.');
+		}
+
 		$pathInfo = pathinfo($path);
 		$entity = new static();
 		$entity->setDirname($pathInfo['dirname']);
@@ -52,7 +55,12 @@ class FilePathInfo
 	 */
 	public static function createFromSplFileInfo(\SplFileInfo $file)
 	{
-		return static::createFromPath($file->getRealPath());
+		$realPath = $file->getRealPath();
+		if ($realPath === false) {
+			throw new \InvalidArgumentException("'{$file->getPathname()}' does not exist.");
+		}
+
+		return static::createFromPath($realPath);
 	}
 
 	public function getDirname(): string
@@ -62,8 +70,7 @@ class FilePathInfo
 
 	public function setDirname(string $dirname): void
 	{
-		$normalized = FileSystem::normalizePath($dirname);
-		if ($normalized) {
+		if ($dirname !== '') {
 			$this->dirname = $dirname;
 			Arrays::invoke($this->onChange, $this);
 		}
@@ -110,7 +117,7 @@ class FilePathInfo
 		if ($stringToAppend === '') {
 			return;
 		}
-		if ($onlyIfNotContains && Strings::contains($this->filename, $stringToAppend)) {
+		if ($onlyIfNotContains && str_contains($this->filename, $stringToAppend)) {
 			// filename už obsahuje $stringToAppend a nechceme znova přidávat
 			return;
 		}

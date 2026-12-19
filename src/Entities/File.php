@@ -7,9 +7,8 @@ class File extends FileSystemEntity
 	/**
 	 * @param \SplFileInfo $splFileInfo
 	 * @return static
-	 * @throws \InvalidArgumentException
 	 */
-	public static function createFromSplFileInfo(\SplFileInfo $splFileInfo)
+	public static function createFromSplFileInfo(\SplFileInfo $splFileInfo): static
 	{
 		if ($splFileInfo->getRealPath() === false) {
 			throw new \InvalidArgumentException("'{$splFileInfo->getPathname()}' does not exists.");

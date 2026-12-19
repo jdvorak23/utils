@@ -7,7 +7,7 @@ use Nette\Utils\FileSystem;
 class FileSystemHelper
 {
 	/**
-	 * Vrátí relativní cestu cesty $path vzhledem k $baseDir
+	 * Vrátí relativní cestu cesty $path vzhledem k $baseDir (z $path odebere počáteční $baseDir)
 	 * @param string $baseDir
 	 * @param string $path
 	 * @return string
@@ -28,7 +28,7 @@ class FileSystemHelper
 			return '';
 		}
 
-		if ( ! Strings::startsWith($normalizedPath, $baseDir)) {
+		if ( ! str_starts_with($normalizedPath, $baseDir)) {
 			throw new \InvalidArgumentException("'{$baseDir}' is not in path of base directory '$normalizedPath'.");
 		}
 
