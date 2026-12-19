@@ -55,6 +55,33 @@ class CurlManager
 
 		return $this->send();
 	}
+	
+	
+	public function sendPut(string $url, $data)
+	{
+		unset($this->lastResult);
+		$this->curl = curl_init();
+		// Základní options
+		curl_setopt($this->curl, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($this->curl, CURLOPT_URL, $url);
+		curl_setopt($this->curl, CURLOPT_CUSTOMREQUEST, 'PUT');
+		curl_setopt($this->curl, CURLOPT_POSTFIELDS, $data);
+		
+		return $this->send();
+	}
+	
+	
+	public function sendDelete(string $url)
+	{
+		unset($this->lastResult);
+		$this->curl = curl_init();
+		// Základní options
+		curl_setopt($this->curl, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($this->curl, CURLOPT_URL, $url);
+		curl_setopt($this->curl, CURLOPT_CUSTOMREQUEST, 'DELETE');
+		
+		return $this->send();
+	}
 
 
 	/**

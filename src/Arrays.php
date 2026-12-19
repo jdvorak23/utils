@@ -70,4 +70,39 @@ class Arrays extends \Nette\Utils\Arrays
 		}
 		return $result;
 	}
+	
+	
+	/**
+	 * Projde pole a na všechny string hodnoty deep v poli aplikuje str_replace
+	 * Pokud je parametr $replaceInStringKeys = true, projde i STRING hodnoty klíčů (int nikoli!)
+	 * @param array $array
+	 * @param string $search
+	 * @param string $replace
+	 * @param bool $replaceInStringKeys
+	 * @return array
+	 */
+	public static function strReplaceDeep(array $array, string $search, string $replace, bool $replaceInStringKeys = true): array
+	{
+		$result = [];
+		
+		foreach ($array as $key => $value) {
+			// Nahraď v klíči (pouze pokud je string a přepínač je zapnutý)
+			$newKey = ($replaceInStringKeys && is_string($key))
+				? str_replace($search, $replace, $key)
+				: $key;
+			
+			if (is_array($value)) {
+				// Rekurzivně zpracuj vnořené pole
+				$result[$newKey] = static::strReplaceDeep($value, $search, $replace, $replaceInStringKeys);
+			} elseif (is_string($value)) {
+				// Nahraď v hodnotě
+				$result[$newKey] = str_replace($search, $replace, $value);
+			} else {
+				// Ostatní typy (int, float, bool, null, ...) nechej beze změny
+				$result[$newKey] = $value;
+			}
+		}
+		
+		return $result;
+	}
 }
