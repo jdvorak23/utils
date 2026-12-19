@@ -79,8 +79,10 @@ class Reflection
 		$properties = [];
 		$rc = self::getReflectionClass($className);
 		do {
-			$properties = array_merge($properties,  $rc->getProperties());
+			// Změna pořadí -> přednost má ten dřívější
+			$properties = array_merge($rc->getProperties(), $properties);
 		} while ($rc = $rc->getParentClass());
+		
 		self::$cache[__METHOD__][$className] = $properties;
 		return self::$cache[__METHOD__][$className];
 	}
